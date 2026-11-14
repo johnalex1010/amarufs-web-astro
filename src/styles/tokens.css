@@ -282,7 +282,9 @@ button {
 
 .site-footer__main {
 	display: grid;
-	grid-template-columns: minmax(300px, 1.35fr) repeat(3, minmax(180px, 1fr)) auto;
+	grid-template-columns:
+		minmax(300px, 1.35fr) repeat(3, minmax(180px, 1fr))
+		auto;
 	align-items: start;
 	width: 100%;
 	padding: 46px max(24px, calc((100vw - var(--max-width)) / 2)) 42px;
@@ -404,16 +406,16 @@ button {
 
 .site-footer__social {
 	display: flex;
-	gap: 16px;
+	gap: 8px;
 }
 
 .site-footer__social a {
 	justify-content: center;
-	width: 54px;
-	height: 54px;
+	width: 40px;
+	height: 40px;
 	border: 2px solid rgba(0, 225, 173, 0.78);
 	border-radius: 50%;
-	font-size: 24px;
+	/* font-size: 24px; */
 }
 
 .site-footer__back-to-top {
