@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
-import PageHero from "../components/sections/PageHero.astro";
 import FaqSection, { type FaqItem } from "../components/sections/FaqSection.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 import Button from "../components/ui/Button.astro";
@@ -82,23 +81,11 @@ const collectionJsonLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(collectionJsonLd)} />
 
   <main id="inicio">
-    <PageHero
-      eyebrow="Inmuebles disponibles"
-      title="Inmuebles disponibles para arriendo y venta"
-      lead="Consulta propiedades publicadas por Amaru FS Inmobiliaria. Usa el buscador y los filtros para encontrar inmuebles según operación, tipo, ubicación y características disponibles."
-      backgroundImage="/images/banner-arrendatario.webp"
-      panel={{
-        image: "/images/inmuebles-lateral.webp",
-        icon: "fa-solid fa-list-check",
-        title: "Encuentra inmuebles con información clara y atención directa",
-        text: "Revisa fotos, ubicación, características principales y acceso a consulta por WhatsApp antes de avanzar."
-      }}
-    >
-      <Fragment slot="actions">
-        <Button variant="secondary" icon="fa-solid fa-magnifying-glass" id="inmuebles-buscar" href="#buscador">Buscar inmueble</Button>
-        <Button variant="light" icon="fa-solid fa-key" id="inmuebles-publicar" href="/propietarios/">Tengo un inmueble para publicar</Button>
-      </Fragment>
-    </PageHero>
+    <section class="listing-intro" aria-labelledby="listing-title">
+      <p class="eyebrow">Inmuebles disponibles</p>
+      <h1 id="listing-title">Inmuebles en arriendo y venta en Bogotá, Cundinamarca y Meta</h1>
+      <p class="listing-intro__lead">Apartamentos, casas y lotes con fotos reales, precio y atención directa por WhatsApp.</p>
+    </section>
 
     <section class="listings-board section-pad" id="buscador" aria-labelledby="results-title">
       <button class="filters-fab" type="button" aria-label="Abrir filtros de inmuebles" aria-controls="filters-sidebar" aria-expanded="false" data-filter-toggle>
@@ -170,10 +157,7 @@ const collectionJsonLd = {
 
       <div class="results" aria-labelledby="results-title">
         <div class="results__head">
-          <div>
-            <p class="eyebrow">Resultados disponibles</p>
-            <h2 id="results-title">Tarjetas de inmuebles</h2>
-          </div>
+          <h2 id="results-title">Apartamentos, casas y lotes publicados</h2>
           <p class="results-count" data-results-count>{properties.length === 1 ? "Mostrando 1 inmueble" : `Mostrando ${properties.length} inmuebles`}</p>
         </div>
 
@@ -258,8 +242,9 @@ const collectionJsonLd = {
     <section class="inventory-note section-pad" aria-labelledby="inventory-title">
       <div class="trust__box">
         <p class="eyebrow">Inventario real</p>
-        <h2 id="inventory-title">Estamos actualizando los inmuebles disponibles</h2>
-        <p>El inventario visible puede ser limitado. Amaru FS Inmobiliaria trabaja con propiedades reales y datos verificados, por eso solo mostramos inmuebles cuando la información está lista para consulta.</p>
+        <h2 id="inventory-title">Inmuebles verificados para arriendo y venta</h2>
+        <p>Amaru FS Inmobiliaria publica apartamentos, apartaestudios, casas y lotes en arriendo y venta en Bogotá, Tocancipá, Villavicencio y Mesitas del Colegio. Usa el buscador y los filtros para encontrar inmuebles según operación, tipo, ubicación, habitaciones y precio.</p>
+        <p>Cada ficha muestra fotos, ubicación, características principales y acceso a consulta por WhatsApp. El inventario visible puede ser limitado: solo publicamos inmuebles cuando la información está verificada y lista para consulta.</p>
       </div>
     </section>
     <ClosingCta

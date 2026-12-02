@@ -164,6 +164,7 @@ Campos:
 - `titulo`: título público.
 - `slug`: UID generado desde `titulo`.
 - `metaDescripcion`: descripción SEO. Reemplaza el resumen corto.
+- `resumen`: opcional, máximo 200 caracteres. Texto bajo "Información principal" en la ficha y descripción para redes sociales. Si está vacío, la ficha genera uno automático con alcobas, baños, área y precio.
 - `estadoEditorial`: `borrador`, `en-validacion`, `publicado`, `reservado`, `vendido`, `arrendado`, `inactivo`.
 - `operacion`: `arriendo`, `venta` o `venta-arriendo`. Con `venta-arriendo` la ficha y la tarjeta muestran ambos precios, el inmueble aparece en los filtros de Venta y de Arriendo, y el JSON-LD publica dos `Offer` (venta y arriendo). El precio principal (filtro de rango y barra móvil) es el canon.
 - `tipoInmueble`: lista cerrada inicial: `apartamento`, `casa`, `garaje`, `lote`.

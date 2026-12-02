@@ -82,6 +82,7 @@ const mainImage = galleryImages[0];
 const propertyUrl = getPropertyUrl(property);
 const propertyHeading = getPropertyHeading(property);
 const answerSummary = getPropertyAnswerSummary(property);
+const introSummary = property.summary || answerSummary;
 const propertyTypeLabel = getPropertyTypeLabel(property.propertyType);
 const typeArticle = ["casa", "bodega", "oficina", "finca"].includes(property.propertyType.toLowerCase()) ? "de la" : "del";
 const featuresTitle = `Características ${typeArticle} ${propertyTypeLabel.toLowerCase()} en ${getPropertyPlaceLabel(property)}`;
@@ -377,7 +378,7 @@ const timelineSteps: TimelineStep[] = processSteps.map((step) => ({
     </aside>
 
     <section class="section-pad section-band section-band--white intro-block" aria-labelledby="intro-title">
-      <SectionHeading eyebrow="Información principal" title={featuresTitle} titleId="intro-title" description={answerSummary} />
+      <SectionHeading eyebrow="Información principal" title={featuresTitle} titleId="intro-title" description={introSummary} />
       <div class="quick-grid">
         {property.features.map((feature) => (
           <article>

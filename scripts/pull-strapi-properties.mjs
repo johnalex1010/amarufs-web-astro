@@ -146,6 +146,7 @@ function normalizeProperty(entry) {
     neighborhoodLabel: property.barrio || undefined,
     googleMapsEmbed: property.mapaGoogle || "",
     description: property.descripcion || "",
+    summary: property.resumen?.trim() || undefined,
     gallery: normalizeGallery(property.fotos, title),
     features: normalizeFeatures(property.caracteristicas),
     nearbyZones: normalizeArray(property.zonasAledanas),

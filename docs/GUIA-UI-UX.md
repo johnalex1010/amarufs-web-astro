@@ -453,7 +453,7 @@ Reglas:
 
 ### 7.5 Hero de página
 
-**Componente:** `src/components/sections/PageHero.astro` · **CSS:** `src/styles/components/page-hero.css`. Lo usan inicio, propietarios, venta, arriendo, arrendatarios, inmuebles y referidos (la ficha de inmueble tiene su propio hero con galería, `.detail-hero`).
+**Componente:** `src/components/sections/PageHero.astro` · **CSS:** `src/styles/components/page-hero.css`. Lo usan inicio, propietarios, venta, arriendo, arrendatarios y referidos (la ficha de inmueble tiene su propio hero con galería, `.detail-hero`). `/inmuebles/` no usa hero: abre con la cabecera compacta `.listing-intro` (ver §7.7) para que las cards queden en el primer viewport.
 
 ```astro
 ---
@@ -514,7 +514,8 @@ Reglas: no más información de la necesaria; los datos deben coincidir con la f
 - Éxito: fondo `#dff9f1` + texto `#08785f`.
 - Checkbox/radio: `accent-color: var(--color-primary)` (el verde no tiene contraste suficiente sobre blanco para indicar estado).
 - Formularios por pasos (`intake-step`): barra de progreso con texto "Paso 2 de 4", botón "Anterior" (`ghost`) y "Siguiente" (`secondary`/`primary`), validación antes de avanzar, foco al título del paso nuevo.
-- Filtros de inmuebles: búsqueda + operación + tipo + ubicación + habitaciones + precio; botón "Buscar" primario y "Limpiar filtros" ghost; mostrar conteo de resultados y estado vacío con salida (limpiar o WhatsApp). En móvil, los filtros se pliegan en un panel con botón "Filtros (n)".
+- Filtros de inmuebles: búsqueda + operación + tipo + ubicación + habitaciones + precio; botón "Buscar" primario y "Limpiar filtros" ghost; mostrar conteo de resultados y estado vacío con salida (limpiar o WhatsApp). En tablet y móvil (≤ 1100 px), los filtros se pliegan en un panel lateral con botón flotante "Filtros", para que las cards queden en el primer viewport.
+- Cabecera de `/inmuebles/` (`.listing-intro`, CSS en `pages/inmuebles.css`, uso único): caja azul con el mismo estilo del hero (`--color-primary`, imagen `banner-arrendatario.webp`, radio y sombra del hero) pero de baja altura; eyebrow + H1 (escala H2 de sección, `clamp(38px, 4vw, 62px)`) + lead de una línea. Sin botones ni chips: el filtrado vive solo en el panel de filtros. El texto explicativo para SEO va en el bloque "Inventario real" bajo las cards.
 - Usar datos simulados al probar; nunca enviar formularios reales sin autorización (ver `AGENTS.md`).
 
 ### 7.8 FAQ / acordeón

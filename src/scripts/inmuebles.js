@@ -18,7 +18,7 @@
   const itemsPerPage = 6;
   let propertyCards = [];
   let currentPage = 1;
-  const mobileFiltersQuery = window.matchMedia("(max-width: 760px)");
+  const mobileFiltersQuery = window.matchMedia("(max-width: 1100px)");
 
   function normalize(value) {
     return value
@@ -287,7 +287,7 @@
   updateResults();
 
   const animatedItems = Array.from(document.querySelectorAll(
-    ".hero__content, .hero__panel, .section-heading, .empty-state, .trust__box, .closing, .faq-item"
+    ".section-heading, .empty-state, .trust__box, .closing, .faq-item"
   )).filter(function (item) {
     return !item.closest(".filters-sidebar");
   });
