@@ -187,7 +187,7 @@ export const fallbackProperties: Property[] = [
     ],
     "youtubeShortUrl": "https://youtube.com/shorts/TlZAvz_b-YQ",
     "internalCode": "VAA_1019",
-    "metaDescription": "Apartaestudio de 30 m² en North Point Lift, Usaquén. Venta $300.000.000 negociables o arriendo $1.900.000 con administración incluida.",
+    "metaDescription": "Apartaestudio de 30 m² en North Point Lift, Usaquén. Venta $300.000.000 negociables o arriendo $1.700.000 con administración incluida.",
     "publishedAt": "2026-12-02T20:40:29.853Z",
     "updatedAt": "2026-12-02T20:40:29.831Z"
   },
