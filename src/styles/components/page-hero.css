@@ -95,6 +95,11 @@
 	transform: translateY(0) scale(1);
 }
 
+/* Con migas de pan arriba, el hero queda a la misma distancia que la cabecera de /inmuebles/ (24 px; 16 px en móvil). */
+.breadcrumbs ~ main > .hero:first-child {
+	padding-top: 10px;
+}
+
 @media (max-width: 1100px) {
 	.hero {
 		grid-template-columns: 1fr;
@@ -114,6 +119,10 @@
 		padding-top: 26px;
 		gap: 18px;
 		overflow: hidden;
+	}
+
+	.breadcrumbs ~ main > .hero:first-child {
+		padding-top: 16px;
 	}
 
 	.hero__content {

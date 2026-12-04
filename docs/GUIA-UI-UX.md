@@ -479,6 +479,7 @@ import Button from "../components/ui/Button.astro";
 </PageHero>
 ```
 
+- Distancia desde las migas de pan: 24 px en escritorio y 16 px en móvil, igual que la cabecera de `/inmuebles/` (regla `.breadcrumbs ~ main > .hero:first-child`). Sin migas (inicio), el hero conserva su padding superior completo.
 - Grilla `main + aside` (`--layout-main` / `--layout-aside`); una columna ≤ 1100 px; en ≤ 760 px el panel se oculta y los botones ocupan el ancho completo.
 - **Contenido** (izquierda): imagen de fondo por página (`backgroundImage` → variable CSS `--hero-image`) con `--color-primary` como color de respaldo mientras carga; `.eyebrow` + **único H1 de la página** + lead (máx. 760 px) + máximo 2 botones: `secondary` (acción principal) y `light` (secundaria).
 - **Panel** (derecha, opcional): fondo `--color-primary`, imagen 16/9, ícono circular verde 48 px, H2 de 38 px y párrafo. La imagen del panel es decorativa (`imageAlt` vacío por defecto); si aporta información, pasar un `imageAlt` descriptivo.

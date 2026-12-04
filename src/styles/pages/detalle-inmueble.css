@@ -45,6 +45,8 @@ main {
 	grid-row: 1;
 	order: 1;
 	align-self: start;
+	/* Alineado con la galería: 24 px bajo las migas de pan, como el resto de páginas. */
+	margin-top: 10px;
 }
 
 .intro-block {
@@ -100,7 +102,7 @@ main {
 	grid-template-columns: 1fr;
 	gap: var(--layout-gap);
 	align-items: start;
-	padding: 42px 0 54px;
+	padding: 10px 0 54px;
 }
 
 .property-gallery {
@@ -872,6 +874,7 @@ main {
 	.property-summary {
 		grid-row: auto;
 		position: static;
+		margin-top: 0;
 	}
 
 	.quick-grid {
@@ -926,7 +929,7 @@ main {
 	.detail-hero {
 		width: calc(100vw - 32px);
 		max-width: calc(100vw - 32px);
-		padding-top: 26px;
+		padding-top: 16px;
 		gap: 18px;
 	}
 
