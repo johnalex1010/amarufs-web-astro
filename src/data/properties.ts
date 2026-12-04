@@ -334,6 +334,12 @@ export const fallbackProperties: Property[] = [
     "summary": "Apartamento de 3 habitaciones, 2 baños y estudio en el conjunto Álamo, Tocancipá: 61 m², piscina y parque infantil. Arriendo: $1.000.000/mes con administración incluida.",
     "gallery": [
       {
+        "src": "https://res.cloudinary.com/domose0dj/image/upload/v1784934142/IMG_20260711_075425_639_ssi0r9.webp",
+        "alt": "Se arrienda Apartamento en Tocancipá - Álamo",
+        "width": 1500,
+        "height": 1125
+      },
+      {
         "src": "https://res.cloudinary.com/domose0dj/image/upload/v1784934133/IMG_20260711_075439_779_qaqlzg.webp",
         "alt": "Se arrienda Apartamento en Tocancipá - Álamo",
         "width": 1500,
@@ -371,12 +377,6 @@ export const fallbackProperties: Property[] = [
       },
       {
         "src": "https://res.cloudinary.com/domose0dj/image/upload/v1784934140/IMG_20260711_075411_913_hjpxdu.webp",
-        "alt": "Se arrienda Apartamento en Tocancipá - Álamo",
-        "width": 1500,
-        "height": 1125
-      },
-      {
-        "src": "https://res.cloudinary.com/domose0dj/image/upload/v1784934142/IMG_20260711_075425_639_ssi0r9.webp",
         "alt": "Se arrienda Apartamento en Tocancipá - Álamo",
         "width": 1500,
         "height": 1125
