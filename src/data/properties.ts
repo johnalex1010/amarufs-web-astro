@@ -432,9 +432,15 @@ export const fallbackProperties: Property[] = [
     "locationLabel": "Bogotá",
     "neighborhoodLabel": "Alcalá Sur",
     "googleMapsEmbed": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.945365378692!2d-74.12701138823068!3d4.603806199421709!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9ecb79a5a91d%3A0xb5a3d8df0858c0de!2sCl.%2031%20Sur%20%2351d-82%2C%20Bogot%C3%A1!5e0!3m2!1ses-419!2sco!4v1716396783746!5m2!1ses-419!2sco\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
-    "description": "Casa en venta en Alcalá Sur, Bogotá, por $600.000.000 COP: 114 m² con 4 habitaciones, 2 baños completos, garaje, terraza, depósito y cuarto de lavado. Una casa amplia en el sur de Bogotá, cerca de la Avenida 68 y de la Avenida Primero de Mayo.\n\n**Espacios de la casa**\n\n- 4 habitaciones, con espacio para toda la familia o para adaptar una como estudio u oficina en casa.\n- 2 baños completos.\n- Sala y comedor.\n- Cocina equipada.\n- Cuarto de lavado.\n- Garaje.\n- Terraza.\n- Depósito para almacenamiento.\n- Área de 114 m².\n\n**Ubicación y conectividad en Alcalá Sur**\n\n- Cerca de la Avenida 68 y de la Avenida Primero de Mayo, vías que conectan con diferentes zonas de Bogotá.\n- Cerca de Homecenter.\n\n**Ideal para**\n\nFamilias que necesitan 4 habitaciones, garaje y espacios adicionales como terraza y depósito en un barrio bien conectado del sur de Bogotá.\n\nAgenda tu visita o resuelve tus dudas sobre el proceso de compra: escríbenos por WhatsApp con el código VC_1002.",
-    "summary": "Casa de 114 m² en Alcalá Sur, Bogotá, con 4 habitaciones, 2 baños, garaje, terraza y depósito, cerca de la Av. 68 y la Av. Primero de Mayo. Venta: $600.000.000 COP.",
+    "description": "Casa en venta en Alcalá Sur, Bogotá, por $600.000.000 COP: 114 m² en tres pisos, con 5 alcobas, 2 baños, sala de estar, garaje, terraza y depósito. Una casa amplia para familias grandes en el sur de Bogotá, cerca de la Avenida 68 y de la Avenida Primero de Mayo.\n\n**Distribución por pisos**\n\n- Primer piso: garaje, sala, comedor, cocina y patio de ropas.\n- Segundo piso: 4 alcobas y 1 baño.\n- Tercer piso: 1 alcoba, 1 baño y sala de estar.\n\n**Datos clave**\n\n- 5 alcobas y 2 baños.\n- Área de 114 m².\n- Garaje en el primer piso.\n- Sala de estar en el tercer piso, útil como zona de TV, estudio u oficina en casa.\n- Terraza.\n- Depósito para almacenamiento.\n\n**Ubicación y conectividad en Alcalá Sur**\n\n- Cerca de la Avenida 68 y de la Avenida Primero de Mayo, vías que conectan con diferentes zonas de Bogotá.\n- Cerca de Homecenter.\n\n**Ideal para**\n\nFamilias numerosas que necesitan 5 alcobas, garaje y espacios separados por pisos en un barrio bien conectado del sur de Bogotá.\n\nAgenda tu visita o resuelve tus dudas sobre el proceso de compra: escríbenos por WhatsApp con el código VC_1002.",
+    "summary": "Casa de tres pisos y 114 m² en Alcalá Sur, Bogotá, con 5 alcobas, 2 baños, sala de estar, garaje y terraza, cerca de la Av. 68. Venta: $600.000.000 COP.",
     "gallery": [
+      {
+        "src": "https://res.cloudinary.com/domose0dj/image/upload/v1785792498/amarufs/inmuebles/Whats_App_Image_2024_05_22_at_09_03_37_02053497b8.webp",
+        "alt": "Venta casa en barrio Alcalá Sur",
+        "width": 1400,
+        "height": 1050
+      },
       {
         "src": "https://res.cloudinary.com/domose0dj/image/upload/v1785792498/amarufs/inmuebles/Whats_App_Image_2024_05_22_at_09_03_37_4_1_2021b60a71.jpg",
         "alt": "Venta casa en barrio Alcalá Sur",
@@ -446,12 +452,6 @@ export const fallbackProperties: Property[] = [
         "alt": "Venta casa en barrio Alcalá Sur",
         "width": 800,
         "height": 1067
-      },
-      {
-        "src": "https://res.cloudinary.com/domose0dj/image/upload/v1785792498/amarufs/inmuebles/Whats_App_Image_2024_05_22_at_09_03_37_02053497b8.webp",
-        "alt": "Venta casa en barrio Alcalá Sur",
-        "width": 1400,
-        "height": 1050
       },
       {
         "src": "https://res.cloudinary.com/domose0dj/image/upload/v1785792498/amarufs/inmuebles/Whats_App_Image_2024_05_22_at_09_03_37_1_f86b876f50.webp",
@@ -480,14 +480,14 @@ export const fallbackProperties: Property[] = [
     ],
     "features": [
       {
-        "label": "114 mts2 Área",
+        "label": "114 m² Área",
         "icon": "ruler-combined",
-        "filterValue": "114 mts2"
+        "filterValue": "114 m²"
       },
       {
-        "label": "4 Alcobas",
+        "label": "5 Alcobas",
         "icon": "bed",
-        "filterValue": "4"
+        "filterValue": "5"
       },
       {
         "label": "2 Baños",
@@ -495,18 +495,33 @@ export const fallbackProperties: Property[] = [
         "filterValue": "2"
       },
       {
+        "label": "3 Pisos",
+        "icon": "stairs",
+        "filterValue": "3"
+      },
+      {
+        "label": "1 Garaje",
+        "icon": "car",
+        "filterValue": "1"
+      },
+      {
+        "label": "1 Sala / Comedor",
+        "icon": "couch",
+        "filterValue": "1"
+      },
+      {
+        "label": "1 Sala de estar",
+        "icon": "couch",
+        "filterValue": "1"
+      },
+      {
         "label": "1 Cocina",
         "icon": "kitchen-set",
         "filterValue": "1"
       },
       {
-        "label": "1 Cuarto de Lavado",
+        "label": "1 Patio de ropas",
         "icon": "shirt",
-        "filterValue": "1"
-      },
-      {
-        "label": "1 Garage",
-        "icon": "car",
         "filterValue": "1"
       },
       {
@@ -518,11 +533,6 @@ export const fallbackProperties: Property[] = [
         "label": "1 Depósito",
         "icon": "box",
         "filterValue": "1"
-      },
-      {
-        "label": "1 Sala / Comedor",
-        "icon": "couch",
-        "filterValue": "1"
       }
     ],
     "nearbyZones": [
@@ -532,7 +542,7 @@ export const fallbackProperties: Property[] = [
     ],
     "youtubeShortUrl": "https://www.youtube.com/shorts/2waRNYepL28",
     "internalCode": "VC_1002",
-    "metaDescription": "Casa en venta en Alcalá Sur de 114 m², con 4 alcobas, 2 baños, garaje, terraza y zona de lavado.",
+    "metaDescription": "Casa en venta en Alcalá Sur, Bogotá: 3 pisos, 114 m², 5 alcobas, 2 baños, sala de estar, garaje y terraza. Cerca de la Av. 68 y la Av. Primero de Mayo.",
     "publishedAt": "2026-10-03T02:17:49.625Z",
     "updatedAt": "2026-11-05T22:30:10.360Z"
   },
