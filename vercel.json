@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/servicios{/}?", "destination": "/propietarios/", "statusCode": 301 },
+    { "source": "/contacto{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/blog/guia-para-elegir-un-agente-inmobiliario-encuentra-al-mejor-para-ti{/}?", "destination": "/propietarios/", "statusCode": 301 },
+    { "source": "/blog/como-aumentar-el-valor-de-tu-propiedad-antes-de-vender{/}?", "destination": "/propietarios/venta/", "statusCode": 301 },
+    { "source": "/blog/ventajas-de-invertir-en-propiedades-de-alquiler{/}?", "destination": "/propietarios/arriendo/", "statusCode": 301 },
+    { "source": "/blog{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/blog/:path*{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/categoria/:path*{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/etiqueta/:path*{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/se-arrienda-apartamento-en-tocancipa{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/se-arrienda-apartamento-en-bogota-conjunto-el-roble{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/apartamento-en-venta-en-barrio-boita-kennedy{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/venta-apartamento-en-barrio-madelena{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/venta-apartamento-en-usme{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/venta-casa-en-villa-del-rio{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/venta-casa-en-neiva{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/inmuebles/venta-lote-esquinero-el-espinal{/}?", "destination": "/inmuebles/", "statusCode": 301 }
+  ]
+}
