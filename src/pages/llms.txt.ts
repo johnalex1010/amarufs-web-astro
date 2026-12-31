@@ -12,7 +12,8 @@ const mainPages = [
   ["Propietarios", "/propietarios/", "Proceso para publicar, vender o arrendar un inmueble con Amaru FS Inmobiliaria."],
   ["Propietarios venta", "/propietarios/venta/", "Información para propietarios que quieren vender un inmueble."],
   ["Propietarios arriendo", "/propietarios/arriendo/", "Información para propietarios que quieren arrendar un inmueble."],
-  ["Arrendatarios", "/arrendatarios/", "Requisitos y pasos para consultar inmuebles en arriendo."]
+  ["Arrendatarios", "/arrendatarios/", "Requisitos y pasos para consultar inmuebles en arriendo."],
+  ["Casa unifamiliar o apartamento", "/blog/diferencias-clave-entre-casas-unifamiliares-y-apartamentos-cual-es-la-mejor-opcion-para-ti/", "Guía con las diferencias de gastos, privacidad, mantenimiento y normas entre casas unifamiliares y apartamentos."]
 ];
 
 // Texto plano en una sola línea, sin saltos ni corchetes que rompan el Markdown.

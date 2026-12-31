@@ -30,6 +30,7 @@ import {
   getPropertyPlaceLabel,
   getPropertyPostalAddress,
   getPropertyPrice,
+  getPropertyTitleWithPlace,
   getPropertyTypeLabel,
   getPropertyUrl,
   getPropertyWhatsappHref,
@@ -81,11 +82,14 @@ const galleryImages = property.gallery.map((photo, index) => ({
 const mainImage = galleryImages[0];
 const propertyUrl = getPropertyUrl(property);
 const propertyHeading = getPropertyHeading(property);
+const pageTitle = getPropertyTitleWithPlace(property);
+const seoTitle = getPropertyTitleWithPlace({ ...property, title: property.seoTitle });
+const placeLabel = getPropertyPlaceLabel(property);
 const answerSummary = getPropertyAnswerSummary(property);
 const introSummary = property.summary || answerSummary;
 const propertyTypeLabel = getPropertyTypeLabel(property.propertyType);
 const typeArticle = ["casa", "bodega", "oficina", "finca"].includes(property.propertyType.toLowerCase()) ? "de la" : "del";
-const featuresTitle = `Características ${typeArticle} ${propertyTypeLabel.toLowerCase()} en ${getPropertyPlaceLabel(property)}`;
+const featuresTitle = `Características ${typeArticle} ${propertyTypeLabel.toLowerCase()} en ${placeLabel}`;
 const relatedProperties = getRelatedProperties(property, allProperties);
 const facts = getPropertyFacts(property);
 const coordinates = getMapCoordinates(mapsSrc);
@@ -224,7 +228,7 @@ const detailJsonLd = {
       "@type": "RealEstateListing",
       "@id": `${propertyUrl}#anuncio`,
       url: propertyUrl,
-      name: property.title,
+      name: pageTitle,
       description: property.metaDescription || answerSummary,
       inLanguage: site.locale,
       image: galleryImages.map((photo) => photo.modalSrc),
@@ -273,15 +277,15 @@ const timelineSteps: TimelineStep[] = processSteps.map((step) => ({
 ---
 
 <BaseLayout
-  title={`${property.seoTitle} | Amaru FS Inmobiliaria`}
+  title={`${seoTitle} | Amaru FS Inmobiliaria`}
   description={property.metaDescription}
-  ogTitle={property.title}
+  ogTitle={pageTitle}
   ogDescription={property.summary ?? property.metaDescription}
   ogImage={getSocialImageUrl(property.gallery[0].src)}
   activePage="inmuebles"
   breadcrumbs={[
     { name: "Inmuebles", path: "/inmuebles/" },
-    { name: property.title, path: getPropertyHref(property) }
+    { name: pageTitle, path: getPropertyHref(property) }
   ]}
   disableReveal
 >
@@ -347,7 +351,7 @@ const timelineSteps: TimelineStep[] = processSteps.map((step) => ({
 
     <aside class="property-summary" aria-labelledby="property-title">
       <p class="eyebrow">Ficha del inmueble</p>
-      <h1 id="property-title">{property.title}</h1>
+      <h1 id="property-title">{pageTitle}</h1>
       <dl class="summary-list">
         {property.internalCode && (
           <div>
@@ -400,7 +404,7 @@ const timelineSteps: TimelineStep[] = processSteps.map((step) => ({
     <section class="section-pad section-band section-band--white location-layout" aria-labelledby="location-title">
       <div>
         <p class="eyebrow">Ubicación</p>
-        <h2 id="location-title">Ubicación del inmueble</h2>
+        <h2 id="location-title">Ubicación en {placeLabel}</h2>
       </div>
       <div class="map-card" aria-label={`Ubicación general de ${property.title}`}>
         {mapsSrc ? (
@@ -418,7 +422,7 @@ const timelineSteps: TimelineStep[] = processSteps.map((step) => ({
     <section class="section-pad section-band section-band--white location-layout" aria-labelledby="nearby-title">
       <div>
         <p class="eyebrow">Zonas aledañas</p>
-        <h2 id="nearby-title">Referencias cercanas</h2>
+        <h2 id="nearby-title">Referencias cercanas en {placeLabel}</h2>
         <p>Puntos de referencia del sector para ubicar el inmueble.</p>
       </div>
       <ul class="nearby-list">

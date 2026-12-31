@@ -183,6 +183,24 @@ export function getPropertyPlaceLabel(property: Property) {
   return [locality ?? neighborhood, address.addressRegion].filter(Boolean).join(", ");
 }
 
+/**
+ * Título del inmueble con su ciudad. Conserva el título de Strapi y solo agrega el
+ * municipio (o el departamento, si el barrio ya es el municipio) cuando no lo nombra.
+ */
+export function getPropertyTitleWithPlace(property: Property) {
+  const title = property.title.trim();
+  const address = getPropertyPostalAddress(property);
+  const neighborhood = property.neighborhoodLabel?.trim();
+  const locality = "addressLocality" in address ? address.addressLocality : undefined;
+  const place = locality && locality !== neighborhood ? locality : address.addressRegion;
+
+  if (!place || normalizeFilterText(title).includes(normalizeFilterText(place))) {
+    return title;
+  }
+
+  return `${title}, ${place}`;
+}
+
 export function getPropertyHeading(property: Property) {
   const typeLabel = getPropertyTypeLabel(property.propertyType);
   return `${typeLabel} en ${getOperationLabel(property.operation).toLowerCase()} en ${getPropertyPlaceLabel(property)}`;
@@ -300,9 +318,14 @@ export function getPropertyPostalAddress(property: Property) {
   const neighborhood = property.neighborhoodLabel?.trim();
 
   if (departmentLabels[location]) {
+    // Si Strapi solo trae el departamento, el municipio se toma del título cuando lo nombra.
+    const title = normalizeFilterText(property.title);
+    const municipality = ["Tocancipá", "Zipaquirá"].find((name) => title.includes(normalizeFilterText(name)));
+    const locality = municipality ?? neighborhood;
+
     return {
       "@type": "PostalAddress",
-      ...(neighborhood ? { addressLocality: neighborhood } : {}),
+      ...(locality ? { addressLocality: locality } : {}),
       addressRegion: departmentLabels[location],
       addressCountry: "CO"
     };

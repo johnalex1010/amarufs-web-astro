@@ -7,7 +7,7 @@
     { "source": "/blog/como-aumentar-el-valor-de-tu-propiedad-antes-de-vender{/}?", "destination": "/propietarios/venta/", "statusCode": 301 },
     { "source": "/blog/ventajas-de-invertir-en-propiedades-de-alquiler{/}?", "destination": "/propietarios/arriendo/", "statusCode": 301 },
     { "source": "/blog{/}?", "destination": "/", "statusCode": 301 },
-    { "source": "/blog/:path*{/}?", "destination": "/inmuebles/", "statusCode": 301 },
+    { "source": "/blog/:path((?!diferencias-clave-entre-casas-unifamiliares-y-apartamentos-cual-es-la-mejor-opcion-para-ti/?$).+)", "destination": "/inmuebles/", "statusCode": 301 },
     { "source": "/categoria/:path*{/}?", "destination": "/inmuebles/", "statusCode": 301 },
     { "source": "/etiqueta/:path*{/}?", "destination": "/inmuebles/", "statusCode": 301 },
     { "source": "/inmuebles/se-arrienda-apartamento-en-tocancipa{/}?", "destination": "/inmuebles/", "statusCode": 301 },

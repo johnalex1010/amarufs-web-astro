@@ -8,7 +8,8 @@ const staticPages = [
   { path: "/propietarios/venta/" },
   { path: "/propietarios/arriendo/" },
   { path: "/arrendatarios/" },
-  { path: "/inmuebles/" }
+  { path: "/inmuebles/" },
+  { path: "/blog/diferencias-clave-entre-casas-unifamiliares-y-apartamentos-cual-es-la-mejor-opcion-para-ti/" }
 ];
 
 function absoluteUrl(path: string) {

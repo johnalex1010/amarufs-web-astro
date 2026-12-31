@@ -29,6 +29,7 @@ Páginas activas:
 - Referidos: `/referidos/`
 - Inmuebles: `/inmuebles/`
 - Detalle de inmueble: `/inmuebles/[slug]/`
+- Guía "Casa unifamiliar o apartamento": `/blog/diferencias-clave-entre-casas-unifamiliares-y-apartamentos-cual-es-la-mejor-opcion-para-ti/`. Es el único artículo de `/blog/`; `vercel.json` redirige las demás rutas antiguas de `/blog/`, así que un artículo nuevo debe excluirse de esa regla y agregarse a `sitemap.xml.ts` y `llms.txt.ts`.
 
 Las rutas de inmuebles solo muestran registros con estado `publicado` y campos obligatorios completos. Los estados `reservado`, `vendido`, `arrendado` e `inactivo` quedan por fuera del listado público y del detalle indexable.
 
