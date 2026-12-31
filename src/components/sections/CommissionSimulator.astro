@@ -1,0 +1,135 @@
+---
+/**
+ * Simulador de comisión para propietarios (docs/GUIA-UI-UX.md §7.16).
+ * Los porcentajes, el total y la equivalencia salen de `rates`: el HTML ya trae
+ * el ejemplo calculado y el JS lo actualiza cuando el propietario escribe su valor.
+ * No guarda ni envía datos; el valor solo se agrega al mensaje de WhatsApp.
+ */
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
+import { site } from "../../data/site";
+import "../../styles/components/commission-simulator.css";
+
+export interface CommissionRate {
+  label: string;
+  /** Porcentaje sobre el valor escrito, p. ej. 2.5. */
+  percent: number;
+}
+
+interface Props {
+  /** Id de la sección; también sirve de prefijo para los ids internos. */
+  id?: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  inputLabel: string;
+  inputHelp: string;
+  /** Valor de ejemplo con el que abre el simulador, en pesos. */
+  exampleValue: number;
+  rates: CommissionRate[];
+  /** Etiqueta de la fila de total. Se usa cuando hay más de un porcentaje. */
+  totalLabel?: string;
+  resultTitle: string;
+  /** Base a la que se refiere el resultado, p. ej. "del precio de venta". */
+  shareOf: string;
+  note: string;
+  ctaLabel: string;
+  ctaId: string;
+  ctaMessage: string;
+  /** Texto que antecede al valor en el mensaje de WhatsApp. */
+  ctaDetail: string;
+}
+
+const {
+  id = "simulador",
+  eyebrow,
+  title,
+  description,
+  inputLabel,
+  inputHelp,
+  exampleValue,
+  rates,
+  totalLabel,
+  resultTitle,
+  shareOf,
+  note,
+  ctaLabel,
+  ctaId,
+  ctaMessage,
+  ctaDetail
+} = Astro.props;
+
+const titleId = `${id}-title`;
+const inputId = `${id}-valor`;
+const helpId = `${id}-ayuda`;
+
+const numberFormatter = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+const formatMoney = (value: number) => `$ ${numberFormatter.format(value)}`;
+
+const rows = rates.map((rate) => ({ ...rate, value: Math.round((exampleValue * rate.percent) / 100) }));
+const totalPercent = Number(rates.reduce((sum, rate) => sum + rate.percent, 0).toFixed(2));
+const sharePercent = Number((100 - totalPercent).toFixed(2));
+const totalValue = rows.reduce((sum, row) => sum + row.value, 0);
+const ctaHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`${ctaMessage} ${ctaDetail} ${formatMoney(exampleValue)}.`)}`;
+---
+
+<section class="commission-simulator section-pad" id={id} aria-labelledby={titleId} data-commission-simulator>
+  <SectionHeading eyebrow={eyebrow} title={title} titleId={titleId} description={description} />
+  <div class="commission-simulator__panel">
+    <div class="commission-simulator__form">
+      <label class="commission-simulator__label" for={inputId}>{inputLabel}</label>
+      <div class="commission-simulator__field">
+        <span aria-hidden="true">$</span>
+        <input
+          id={inputId}
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          value={numberFormatter.format(exampleValue)}
+          aria-describedby={helpId}
+          data-simulator-input
+        />
+        <span aria-hidden="true">COP</span>
+      </div>
+      <p class="commission-simulator__help" id={helpId}>{inputHelp}</p>
+      <dl class="commission-simulator__rows">
+        {
+          rows.map((row) => (
+            <div class:list={[!totalLabel && "commission-simulator__highlight"]}>
+              <dt>{`${row.label} (${row.percent}%)`}</dt>
+              <dd data-simulator-rate={row.percent}>{formatMoney(row.value)}</dd>
+            </div>
+          ))
+        }
+        {
+          totalLabel && (
+            <div class="commission-simulator__highlight">
+              <dt>{`${totalLabel} (${totalPercent}%)`}</dt>
+              <dd data-simulator-total>{formatMoney(totalValue)}</dd>
+            </div>
+          )
+        }
+      </dl>
+    </div>
+    <div class="commission-simulator__result">
+      <h3>{resultTitle}</h3>
+      <output class="commission-simulator__amount" for={inputId} aria-live="polite" data-simulator-net>{formatMoney(exampleValue - totalValue)}</output>
+      <p class="commission-simulator__share">{`Equivale al ${sharePercent}% ${shareOf}.`}</p>
+      <p class="commission-simulator__note">{note}</p>
+      <Button
+        variant="secondary"
+        icon="fa-brands fa-whatsapp"
+        id={ctaId}
+        href={ctaHref}
+        external
+        data-simulator-cta
+        data-message={ctaMessage}
+        data-detail={ctaDetail}>{ctaLabel}</Button
+      >
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/components/commission-simulator.js";
+</script>

@@ -374,6 +374,7 @@ Antes de crear algo, revisar esta tabla. Si la pieza está aquí, se usa el comp
 | `ChecklistGroup` | `sections/` | `.checklist-group` (3 páginas) | `number`, `icon`, `title`, `description`, `items` |
 | `ClosingCta` ✅ | `sections/` | `.closing` (5 páginas) y `.referrals` de `/inmuebles/` | `title`, `text`, `eyebrow?`, `titleId?`, `variant?` (`card` · `flat`), `class?`, slot con el botón (ver §7.13) |
 | `CommissionSummary` | `sections/` | `.commission-summary` (2 páginas) | datos de comisión |
+| `CommissionSimulator` ✅ | `sections/` | simulador de comisión de `/propietarios/venta/` y `/propietarios/arriendo/` | `rates: { label, percent }[]`, `exampleValue`, `totalLabel?`, textos y datos del botón de WhatsApp (ver §7.16) |
 | `PropertyCard` | `property/` | `.property-card` y `.related-card` (variante `compact`) | `property`, `variant`, `headingLevel?` |
 | `PropertyFeatures` | `property/` | `.property-features` | `features`, `max?` |
 | `PropertyPrice` | `property/` | `.property-card__price`, precio de ficha | `property`, `size` |
@@ -630,6 +631,16 @@ import Button from "../components/ui/Button.astro";
 ### 7.15 Botón flotante de WhatsApp (si se implementa)
 
 - Uno solo, esquina inferior derecha, 56×56, fondo `--color-secondary`, ícono `--color-primary`, `aria-label="Escribir por WhatsApp"`, que no tape CTAs ni el pie en móvil.
+
+### 7.16 Simulador de comisión
+
+**Componente:** `src/components/sections/CommissionSimulator.astro` · **CSS:** `src/styles/components/commission-simulator.css` · **JS:** `src/scripts/components/commission-simulator.js`. Va justo después del bloque de comisión en venta y arriendo.
+
+- Los porcentajes entran por `rates` y deben coincidir con el bloque de comisión y la FAQ de la misma página; si cambia una tarifa, se actualizan los tres. El total y la equivalencia ("Equivale al 97%…") se calculan solos.
+- Panel de dos mitades (una columna ≤ 900 px): a la izquierda, campo de valor y descuentos; a la derecha, sobre `--color-primary`, lo que recibe el propietario en `--color-secondary`.
+- **Fila realzada** (`__highlight`): fondo `#e8edf6`, texto `--color-primary` y cifra en Bebas Neue 22–26 px. Es la última fila: el total si se pasa `totalLabel`; si no, la comisión. El verde se reserva para lo que recibe el propietario.
+- Abre con un valor de ejemplo, identificado como tal en `inputHelp`. La nota siempre dice "Valor estimado" y qué no incluye.
+- No guarda ni envía datos: el valor escrito solo se agrega al mensaje prellenado del botón de WhatsApp.
 
 ---
 

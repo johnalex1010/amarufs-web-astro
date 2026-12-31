@@ -1,0 +1,185 @@
+/* Componente CommissionSimulator — simulador de comisión para propietarios (docs/GUIA-UI-UX.md §7.16). */
+
+.commission-simulator.section-pad {
+	padding-top: 0;
+}
+
+.commission-simulator__panel {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	background: var(--color-white);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius);
+	box-shadow: 0 14px 34px rgba(16, 26, 45, 0.06);
+	overflow: hidden;
+}
+
+.commission-simulator__form,
+.commission-simulator__result {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 40px;
+}
+
+.commission-simulator__label {
+	margin-bottom: 8px;
+	color: var(--color-ink);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.commission-simulator__field {
+	display: flex;
+	align-items: center;
+	min-height: 56px;
+	background: var(--color-white);
+	border: 1px solid var(--color-muted);
+	border-radius: var(--radius);
+	transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.commission-simulator__field:focus-within {
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px rgba(0, 225, 173, 0.42);
+}
+
+.commission-simulator__field span {
+	padding: 0 8px 0 16px;
+	color: var(--color-muted);
+	font-size: 20px;
+}
+
+.commission-simulator__field span:last-child {
+	padding: 0 16px 0 8px;
+	font-size: 14px;
+}
+
+.commission-simulator__field input {
+	flex: 1;
+	min-width: 0;
+	width: 100%;
+	min-height: 54px;
+	padding: 0;
+	color: var(--color-ink);
+	background: transparent;
+	border: 0;
+	font: inherit;
+	font-size: 20px;
+	font-weight: 700;
+	/* El foco visible lo pinta el contenedor con :focus-within. */
+	outline: 0;
+}
+
+.commission-simulator__help {
+	margin-top: 8px;
+	color: var(--color-muted);
+	font-size: 14px;
+}
+
+.commission-simulator__rows {
+	margin: 24px 0 0;
+}
+
+.commission-simulator__rows div {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 0;
+	border-top: 1px solid var(--color-line);
+}
+
+.commission-simulator__rows dt {
+	color: var(--color-text);
+}
+
+.commission-simulator__rows dd {
+	margin: 0;
+	color: var(--color-ink);
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* Fila de cierre: total en arriendo, comisión en venta. */
+.commission-simulator__rows .commission-simulator__highlight {
+	align-items: center;
+	margin: 0 -16px;
+	padding: 12px 16px;
+	background: #e8edf6;
+	border-top: 0;
+	border-radius: calc(var(--radius) - 2px);
+}
+
+.commission-simulator__rows .commission-simulator__highlight dt {
+	color: var(--color-primary);
+	font-weight: 700;
+}
+
+.commission-simulator__rows .commission-simulator__highlight dd {
+	color: var(--color-primary);
+	font-family: var(--font-title);
+	font-size: clamp(22px, 1.9vw, 26px);
+	font-weight: 400;
+	line-height: 1.1;
+}
+
+.commission-simulator__result {
+	justify-content: center;
+	color: var(--color-white);
+	background: var(--color-primary);
+}
+
+.commission-simulator__result h3 {
+	margin-bottom: 12px;
+	color: var(--color-white);
+	font-size: clamp(26px, 2.4vw, 34px);
+}
+
+.commission-simulator__amount {
+	display: block;
+	color: var(--color-secondary);
+	font-family: var(--font-title);
+	font-size: clamp(38px, 4vw, 62px);
+	line-height: 1;
+}
+
+.commission-simulator__share {
+	margin-top: 12px;
+	font-size: 16px;
+}
+
+.commission-simulator__note {
+	max-width: 680px;
+	margin: 16px 0 24px;
+	color: rgba(255, 255, 255, 0.86);
+	font-size: 14px;
+}
+
+.commission-simulator__result .btn {
+	align-self: flex-start;
+}
+
+@media (max-width: 900px) {
+	.commission-simulator__panel {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 760px) {
+	.commission-simulator__form,
+	.commission-simulator__result {
+		padding: 24px 16px;
+	}
+
+	.commission-simulator__rows .commission-simulator__highlight {
+		margin: 0;
+		padding: 12px;
+	}
+}
+
+@media (max-width: 520px) {
+	.commission-simulator__result .btn {
+		align-self: stretch;
+	}
+}

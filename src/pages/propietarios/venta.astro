@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProcessPhases, { type ProcessPhase } from "../../components/sections/ProcessPhases.astro";
+import CommissionSimulator from "../../components/sections/CommissionSimulator.astro";
 import ClosingCta from "../../components/sections/ClosingCta.astro";
 import PageHero from "../../components/sections/PageHero.astro";
 import FaqSection, { type FaqItem } from "../../components/sections/FaqSection.astro";
@@ -194,6 +195,23 @@ const processPhases: ProcessPhase[] = [
         </dl>
       </div>
     </section>
+
+    <CommissionSimulator
+      eyebrow="Simulador de venta"
+      title="Calcula cuánto recibes por tu venta"
+      description="Escribe el precio de tu inmueble y mira cuánto sería la comisión y cuánto quedaría para ti."
+      inputLabel="Precio de venta"
+      inputHelp="Valor de ejemplo. Cámbialo por el precio de tu inmueble."
+      exampleValue={300000000}
+      rates={[{ label: "Comisión Amaru FS", percent: 3 }]}
+      resultTitle="Recibirías por la venta"
+      shareOf="del precio de venta"
+      note="Valor estimado. No incluye impuestos, gastos notariales ni otros costos de la venta. La comisión se paga al finalizar el proceso de venta."
+      ctaLabel="Hablar de mi venta por WhatsApp"
+      ctaId="venta-simulador-whatsapp"
+      ctaMessage="Hola Amaru FS, usé el simulador y quiero vender mi inmueble."
+      ctaDetail="El precio que calculé es"
+    />
 
     <section class="checklist section-pad" aria-labelledby="checklist-title">
       <div class="checklist__content">
